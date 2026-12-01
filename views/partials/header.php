@@ -62,6 +62,9 @@ $pageScripts = $pageScripts ?? [];
         <script src="<?= asset('assets/js/user-menu.js') ?>" defer></script>
     <?php endif; ?>
 
+    <?php /* On every page: every form (also login and register) is sent only once */ ?>
+    <script src="<?= asset('assets/js/submit-once.js') ?>" defer></script>
+
     <?php foreach ($pageScripts as $script): ?>
         <script src="<?= asset('assets/js/' . $script . '.js') ?>" type="module"></script>
     <?php endforeach; ?>
