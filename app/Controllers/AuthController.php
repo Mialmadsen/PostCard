@@ -236,13 +236,15 @@ class AuthController extends BaseController
         $sent = $verification->sendLink($newUserId, $email, $firstName, $invite);
 
 
+        
         $this->redirectWithFlash(
             'login_message',
             $sent
-                ? 'Vi har sendt et link til ' . $email . '. Klik på det for at bekræfte din e-mail, og log så ind.'
+                ? 'Vi har sendt en bekræftelsesmail til ' . $email . '. Bekræft din e-mailadresse, så vi ved, at den tilhører dig, og du kan komme sikkert i gang med PostCard. Klik på linket i mailen, og log derefter ind.'
                 : 'Din bruger er oprettet, men vi kunne ikke sende mailen. Log ind for at få et nyt link.',
             '/login'
         );
+
     }
 
     // The link in the verification mail: /verify-email?token=…(&invite=…)

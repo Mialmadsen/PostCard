@@ -16,35 +16,7 @@
         </header>
 
         <div class="card-stack">
-            <section class="card flow" aria-labelledby="new-heading">
-                <h2 id="new-heading">Nyt invitationslink</h2>
-
-                <?php /*
-                     The server makes a random token, saves only its hash (invitations.token_hash)
-                     and shows the full link once, right after this form is sent. */ ?>
-                <form action="<?= url('/invite') ?>" method="post">
-                    <?= \PostCard\Core\Csrf::field() ?>
-                    <input type="hidden" name="group_id" value="<?= e($group['group_id']) ?>">
-                    <button class="button button--primary" type="submit">Lav et link</button>
-                </form>
-
-                <?php if ($inviteLink !== null): ?>
-                    <div class="alert flow">
-                        <p><strong>Dit link er klar.</strong> Kopiér det nu – du kan ikke se det igen.</p>
-                        <div class="copy-link">
-                            <label class="visually-hidden" for="invite-link">Invitationslink</label>
-                            <input class="field__input copy-link__input js-copy-input" id="invite-link" type="text" readonly
-                                value="<?= e($inviteLink) ?>">
-                            <button class="button button--secondary js-copy-button" type="button">Kopiér link</button>
-                        </div>
-                        <?php /* Filled by copy-link.js: "Linket er kopieret." */ ?>
-                        <p class="meta js-copy-status" role="status"></p>
-                    </div>
-                
-                    <?php endif; ?>
-            </section>
-
-            <section class="card flow" aria-labelledby="email-heading">
+        <section class="card flow" aria-labelledby="email-heading">
                 <h2 id="email-heading">Send invitation via e-mail</h2>
 
                 <p>
@@ -80,6 +52,43 @@
                     </button>
                 </form>
             </section>
+
+            <section class="card flow" aria-labelledby="new-heading">
+                <h2 id="new-heading">Nyt invitationslink</h2>
+
+                <p>
+                    Har du ikke mulighed for at sende en e-mail?
+                    Opret et invitationslink her, og del det i en privat besked,
+                    SMS eller Messenger. Linket kan kun bruges én gang
+                    og udløber efter 7 dage.
+                </p>
+
+
+                <?php /*
+                     The server makes a random token, saves only its hash (invitations.token_hash)
+                     and shows the full link once, right after this form is sent. */ ?>
+                <form action="<?= url('/invite') ?>" method="post">
+                    <?= \PostCard\Core\Csrf::field() ?>
+                    <input type="hidden" name="group_id" value="<?= e($group['group_id']) ?>">
+                    <button class="button button--primary" type="submit">Lav et link</button>
+                </form>
+
+                <?php if ($inviteLink !== null): ?>
+                    <div class="alert flow">
+                        <p><strong>Dit link er klar.</strong> Kopiér det nu – du kan ikke se det igen.</p>
+                        <div class="copy-link">
+                            <label class="visually-hidden" for="invite-link">Invitationslink</label>
+                            <input class="field__input copy-link__input js-copy-input" id="invite-link" type="text" readonly
+                                value="<?= e($inviteLink) ?>">
+                            <button class="button button--secondary js-copy-button" type="button">Kopiér link</button>
+                        </div>
+                        <?php /* Filled by copy-link.js: "Linket er kopieret." */ ?>
+                        <p class="meta js-copy-status" role="status"></p>
+                    </div>
+                
+                    <?php endif; ?>
+            </section>
+
 
             <section class="card" aria-labelledby="sent-heading">
 
