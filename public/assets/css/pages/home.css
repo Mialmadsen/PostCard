@@ -67,9 +67,9 @@
   background: none;
   border: none;
   padding: 0;
-  color: var(--color-primary, #a84e2a);
+  color: var(--color-primary);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   text-decoration: underline;
   cursor: pointer;
 }

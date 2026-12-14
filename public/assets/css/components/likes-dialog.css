@@ -26,8 +26,8 @@
 
 /* Selve popup'en */
 .likes-dialog {
-    width: min(400px, calc(100% - 2rem));
-    max-height: min(500px, 80vh);
+    width: min(25rem, calc(100% - 2rem));
+    max-height: min(31.25rem, 80vh);
     padding: 0;
     background: var(--color-surface);
     color: var(--color-text);
@@ -69,8 +69,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
     background: transparent;
     border: none;
@@ -92,7 +92,7 @@
 /* Listen med brugere */
 .likes-dialog__content {
     padding: var(--space-sm);
-    max-height: 350px;
+    max-height: 21.875rem;
     overflow-y: auto;
 }
 
@@ -115,8 +115,8 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 42px;
-    height: 42px;
+    width: 2.625rem;
+    height: 2.625rem;
     border-radius: 50%;
     background: var(--color-secondary);
     color: var(--color-on-secondary);
